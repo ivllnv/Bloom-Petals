@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulip Surprise – Bloom & Petals</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1 class="logo">Bloom & Petals</h1>
+    <div class="header-right">
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="products.html">PRODUCTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <div class="cart">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+
+
+<!-- PRODUCT DETAILS -->
+<section class="product-details">
+
+    <img src="images/tulips.png" class="product-img" alt="Tulip Surprise">
+
+    <div class="product-info">
+        <h2>Tulip Surprise</h2>
+        <p class="price">₱799</p>
+        <p class="desc">
+            A vibrant bouquet of multicolored tulips, perfect for brightening any room or occasion.
+        </p>
+
+        <!-- REAL ADD TO CART BUTTON -->
+        <button class="btn add-to-cart"
+            data-name="Tulip Surprise"
+            data-price="799"
+            data-img="images/tulips.png">
+            Add to Cart
+        </button>
+
+        <!-- Features -->
+        <ul class="product-features">
+            <li>12 mixed-color tulips</li>
+            <li>Expertly arranged bouquet</li>
+            <li>Decorative wrapping with ribbon</li>
+            <li>Freshness guaranteed for 5 days</li>
+        </ul>
+
+        <!-- Care Instructions -->
+        <div class="care-instructions">
+            <h3>Care Instructions</h3>
+            <ul>
+                <li>Trim the stems 2 inches before placing in water.</li>
+                <li>Change water daily.</li>
+                <li>Keep flowers away from direct sunlight and heat.</li>
+            </ul>
+        </div>
+
+        <!-- Delivery / Occasion Info -->
+        <div class="delivery-info">
+            <p>🌸 Free local delivery within Metro Manila</p>
+            <p>🌸 Ideal for birthdays, anniversaries, and home decoration</p>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="product-reviews">
+            <h3>Customer Reviews</h3>
+            <div class="stars">★★★★☆</div>
+            <p>“Tulips arrived fresh and bright, very happy!” – Clara M.</p>
+            <p>“Beautiful colors, perfect for gifting.” – James P.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-products">
+    <h2 class="section-title">Related Bouquets</h2>
+    <div class="product-grid small-cards">
+        <a class="product-card" href="rose.html">
+            <img src="images/rose.png" alt="Rose Bouquet">
+            <h4>Rose Bouquet</h4>
+            <p>₱899</p>
+        </a>
+        <a class="product-card" href="lilies.html">
+            <img src="images/lily.png" alt="White Lilies">
+            <h4>White Lilies</h4>
+            <p>₱999</p>
+        </a>
+        <a class="product-card" href="sunflowers.html">
+            <img src="images/sunflowers.png" alt="Sunny Sunflowers">
+            <h4>Sunny Sunflowers</h4>
+            <p>₱699</p>
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>Bloom & Petals © 2025</p>
+</footer>
+
+<!-- ADD TO CART SCRIPT -->
+<script>
+    const cartCount = document.getElementById('cart-count');
+
+    // Load cart count on page load
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cartCount.textContent = cart.length;
+
+    document.querySelector('.add-to-cart').addEventListener('click', function() {
+        const name = this.dataset.name;
+        const price = parseFloat(this.dataset.price);
+        const img = this.dataset.img;
+
+        cart.push({ name, price, img });
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        // Update count
+        cartCount.textContent = cart.length;
+
+        // CART ANIMATION (your code)
+        const cartIcon = document.querySelector('header .cart');
+        cartIcon.classList.add('animate');
+        setTimeout(() => cartIcon.classList.remove('animate'), 300);
+    });
+</script>
+
+</body>
+</html>

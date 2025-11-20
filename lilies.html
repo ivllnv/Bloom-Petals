@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Lilies – Bloom & Petals</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<!-- HEADER -->
+<header>
+    <h1 class="logo">Bloom & Petals</h1>
+    <div class="header-right">
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="products.html">PRODUCTS</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <div class="cart">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+
+<!-- PRODUCT DETAILS -->
+<section class="product-details">
+
+    <img src="images/lily.png" class="product-img" alt="White Lilies">
+
+    <div class="product-info">
+        <h2>White Lilies</h2>
+        <p class="price">₱999</p>
+
+        <p class="desc">
+            Elegant white lilies arranged in a sophisticated bouquet—perfect for weddings, celebrations, and heartfelt moments.
+        </p>
+
+        <button class="btn add-to-cart">Add to Cart</button>
+
+        <ul class="product-features">
+            <li>6 premium white lilies</li>
+            <li>Arranged by professional florists</li>
+            <li>Elegant wrapping and ribbon</li>
+            <li>Freshness guaranteed for 5 days</li>
+        </ul>
+
+        <div class="care-instructions">
+            <h3>Care Instructions</h3>
+            <ul>
+                <li>Trim stems before placing in water</li>
+                <li>Replace water daily</li>
+                <li>Keep away from sunlight and heat</li>
+            </ul>
+        </div>
+
+        <div class="delivery-info">
+            <p>🌸 Free delivery within Metro Manila</p>
+            <p>🌸 Popular for weddings & celebrations</p>
+        </div>
+
+        <div class="product-reviews">
+            <h3>Customer Reviews</h3>
+            <div class="stars">★★★★☆</div>
+            <p>“Stunning lilies—fresh and elegant!” – Maria S.</p>
+            <p>“Perfect for weddings. Beautiful arrangement.” – John D.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-products">
+    <h3>Related Bouquets</h3>
+    <div class="product-grid">
+
+        <a class="product-card" href="rose.html">
+            <img src="images/rose.png" alt="Rose Bouquet">
+            <h4>Rose Bouquet</h4>
+            <p>₱899</p>
+        </a>
+
+        <a class="product-card" href="tulips.html">
+            <img src="images/tulips.png" alt="Tulip Surprise">
+            <h4>Tulip Surprise</h4>
+            <p>₱799</p>
+        </a>
+
+        <a class="product-card" href="sunflowers.html">
+            <img src="images/sunflowers.png" alt="Sunny Sunflowers">
+            <h4>Sunny Sunflowers</h4>
+            <p>₱699</p>
+        </a>
+
+    </div>
+</section>
+
+<footer>
+    <p>Bloom & Petals © 2025</p>
+</footer>
+
+<!-- ADD TO CART SCRIPT -->
+<script>
+let cartCount = 0;
+const addToCartBtn = document.querySelector('.add-to-cart');
+const countDisplay = document.getElementById('cart-count');
+
+const notification = document.createElement('div');
+notification.className = 'cart-notification';
+notification.innerText = 'Added to cart!';
+document.body.appendChild(notification);
+
+addToCartBtn.addEventListener('click', () => {
+    cartCount++;
+    countDisplay.textContent = cartCount;
+
+    notification.classList.add('show');
+    setTimeout(() => notification.classList.remove('show'), 2000);
+
+    const cartIcon = document.querySelector('header .cart');
+    cartIcon.classList.add('animate');
+    setTimeout(() => cartIcon.classList.remove('animate'), 300);
+});
+</script>
+
+</body>
+</html>
